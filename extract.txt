@@ -1,0 +1,14 @@
+import requests
+from bs4 import BeautifulSoup
+
+url = 'https://tds-iitm.com/chart-url-here'  # placeholder
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract assignment ID and chart values
+assignment_id = soup.find('div', {'id': 'assignment-id'}).text.strip()
+values = {}
+for row in soup.select('tr.data-row'):
+    date_code = row.find('td.date').text.strip()
+    revenue = int(row.find('td.revenue').text.strip())
+    values[date_code] = revenue
